@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173c35">
+  <meta name="description" content="Explore Ho vocabulary in Warang Chiti, with English meanings and Odia translations.">
+  <title>Ho Language Vocabulary Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Oriya:wght@400;500;600;700&family=Noto+Sans+Warang+Citi&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest: #173c35;
+      --forest-2: #24584b;
+      --leaf: #dce9d9;
+      --cream: #f7f8f3;
+      --paper: #ffffff;
+      --ink: #1e2925;
+      --muted: #6c7972;
+      --line: #e5ebe5;
+      --accent: #c58b45;
+      --shadow: 0 18px 50px rgba(23, 60, 53, .09);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(220,233,217,.75), transparent 28rem),
+        var(--cream);
+      font-family: "DM Sans", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      padding: 58px 0 76px;
+      background: linear-gradient(120deg, #14362f, #24584b 62%, #36745d);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { width: 430px; height: 430px; right: -100px; top: -250px; }
+    .hero::after { width: 300px; height: 300px; right: 70px; bottom: -250px; }
+    .hero-inner { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 15px;
+      color: #dcebdc;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--accent); }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .subtitle {
+      max-width: 650px;
+      margin: 18px 0 0;
+      color: rgba(255,255,255,.82);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+    .hero-note {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      color: #f4f7ef;
+      background: rgba(255,255,255,.08);
+      font-size: .85rem;
+    }
+
+    main { position: relative; z-index: 2; margin-top: -30px; padding-bottom: 55px; }
+    .portal-card {
+      overflow: hidden;
+      border: 1px solid rgba(226,235,226,.9);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .toolbar { padding: 25px; border-bottom: 1px solid var(--line); }
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 17px;
+    }
+    .section-title { margin: 0; font-size: 1.1rem; letter-spacing: -.02em; }
+    .count {
+      color: var(--forest-2);
+      background: #edf4ed;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: .8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls { display: grid; grid-template-columns: minmax(220px, 1fr) 220px; gap: 12px; }
+    .search-wrap { position: relative; }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      color: #849189;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    input, select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #dfe7df;
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #fbfcfa;
+      font: inherit;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    input { padding: 0 15px 0 44px; }
+    select { padding: 0 14px; cursor: pointer; }
+    input:focus, select:focus {
+      border-color: #6b9a7d;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(72,128,91,.12);
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { color: #63736a; background: #f8faf7; }
+    th {
+      padding: 15px 20px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .075em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    td {
+      padding: 17px 20px;
+      border-top: 1px solid #edf1ed;
+      vertical-align: middle;
+      font-size: .94rem;
+    }
+    tbody tr { transition: background .18s; }
+    tbody tr:hover { background: #fbfdf9; }
+    .serial { width: 75px; color: #849087; font-size: .82rem; font-weight: 700; }
+    .warang {
+      min-width: 210px;
+      color: var(--forest);
+      font-family: "Noto Sans Warang Citi", sans-serif;
+      font-size: 1.22rem;
+      line-height: 1.7;
+    }
+    .english { font-weight: 600; }
+    .odia { min-width: 145px; font-family: "Noto Sans Oriya", sans-serif; font-size: 1rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border: 1px solid #dce9dc;
+      border-radius: 999px;
+      color: #42664d;
+      background: #f0f6ef;
+      font-size: .76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .empty-state { padding: 45px 20px; color: var(--muted); text-align: center; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 1.05rem; }
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .site-footer { padding: 0 0 32px; color: #77837b; text-align: center; font-size: .82rem; }
+    .site-footer strong { color: var(--forest); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    @media (max-width: 700px) {
+      .container { width: min(100% - 24px, 1120px); }
+      .hero { padding: 43px 0 65px; }
+      .toolbar { padding: 19px 15px; }
+      .toolbar-top { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .controls { grid-template-columns: 1fr; }
+      th, td { padding: 14px 15px; }
+      .table-footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="eyebrow">Language • Culture • Identity</div>
+      <h1>Ho Language<br>Vocabulary Portal</h1>
+      <p class="subtitle">Explore Ho words in Warang Chiti, their English meanings, and Odia translations.</p>
+      <span class="hero-note">A growing resource for the Ho language community</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="portal-card" aria-label="Ho vocabulary directory">
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <h2 class="section-title">Explore vocabulary</h2>
+          <div class="count" id="resultCount" aria-live="polite">Showing 15 words</div>
+        </div>
+        <div class="controls">
+          <div class="search-wrap">
+            <label for="searchInput" class="sr-only">Search vocabulary</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="searchInput" placeholder="Search Warang Chiti, English or Odia…" autocomplete="off">
+          </div>
+          <div>
+            <label for="categoryFilter" class="sr-only">Filter by category</label>
+            <select id="categoryFilter">
+              <option value="all">All categories</option>
+              <option value="Body parts">Body parts</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="vocabTable">
+          <thead>
+            <tr>
+              <th scope="col">Sl. No.</th>
+              <th scope="col">Warang Chiti</th>
+              <th scope="col">English</th>
+              <th scope="col">Odia (ଓଡ଼ିଆ)</th>
+              <th scope="col">Category</th>
+            </tr>
+          </thead>
+          <tbody id="vocabBody">
+            <tr><td class="serial">1</td><td class="warang" lang="hoc">𑢷𑣉𑣉𑣌</td><td class="english">head</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">2</td><td class="warang" lang="hoc">𑢷𑣉𑣉𑣌 𑢷𑣁𑣚𑣈</td><td class="english">hair, the string of a fiddle</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">4</td><td class="warang" lang="hoc">𑢾𑣁𑣖𑣁𑣊</td><td class="english">forehead</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">6</td><td class="warang" lang="hoc">𑢹𑣁𑣕𑣁𑣊</td><td class="english">brain</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">7</td><td class="warang" lang="hoc">𑢮𑣉𑣁</td><td class="english">cheek</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">8</td><td class="warang" lang="hoc">𑢺𑣃𑣒𑣂</td><td class="english">lip</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">9</td><td class="warang" lang="hoc">𑢺𑣈𑣌</td><td class="english">tongue</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">10</td><td class="warang" lang="hoc">𑢶𑣈𑣑 𑢼𑣁𑣓𑣁𑣘𑣂𑣑</td><td class="english">eyelid</td><td class="odia" lang="or">ଆଖିପତା/ପଲକ</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">11</td><td class="warang" lang="hoc">𑢶𑣈𑣑 𑢬𑣁𑣓𑣑𑣉𑣖</td><td class="english">eyebrow</td><td class="odia" lang="or">ଭ୍ରୁଲତା</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">12</td><td class="warang" lang="hoc">𑢴𑣁𑣒𑣁</td><td class="english">tooth</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">19</td><td class="warang" lang="hoc">𑢹𑣉𑣒𑣉𑣌 𑣞𑣈𑣜𑣉𑣖</td><td class="english">neck</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">21</td><td class="warang" lang="hoc">𑢺𑣃𑣕𑣃𑣜</td><td class="english">ear, to listen</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">22</td><td class="warang" lang="hoc">𑢶𑣈𑣑</td><td class="english">eyes, to look at</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">23</td><td class="warang" lang="hoc">𑢶𑣃𑣒𑣁/𑢶𑣃𑣁𑣀</td><td class="english">nose</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+            <tr><td class="serial">36</td><td class="warang" lang="hoc">𑢵𑣂𑣂</td><td class="english">hand</td><td class="odia" lang="or">—</td><td><span class="badge">Body parts</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <strong>No matching words found</strong>
+        Try another spelling or clear the search and category filter.
+      </div>
+      <div class="table-footer">
+        <span>Tip: Search using Warang Chiti, English, or Odia.</span>
+        <span>15 vocabulary entries • Body parts</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><strong>Ho Vocabulary Portal</strong> · Preserving words, sharing knowledge.</div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const vocabBody = document.getElementById("vocabBody");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    const rows = Array.from(vocabBody.querySelectorAll("tr"));
+
+    function filterTable() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      const category = categoryFilter.value;
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const rowText = row.textContent.toLocaleLowerCase();
+        const rowCategory = row.cells[4].textContent.trim();
+        const matchesQuery = rowText.includes(query);
+        const matchesCategory = category === "all" || rowCategory === category;
+        const visible = matchesQuery && matchesCategory;
+
+        row.hidden = !visible;
+        if (visible) visibleCount++;
+      });
+
+      resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "word" : "words"}`;
+      emptyState.hidden = visibleCount !== 0;
+      document.getElementById("vocabTable").hidden = visibleCount === 0;
+    }
+
+    searchInput.addEventListener("input", filterTable);
+    categoryFilter.addEventListener("change", filterTable);
+  </script>
+</body>
+</html>
